@@ -4,6 +4,7 @@
 **/.vercel/
 **/.wrangler/
 _site/
+.preview/
 
 # Blender & Python artifacts
 **/*.blend1

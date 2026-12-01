@@ -99,23 +99,10 @@ scene.add(frontFill);
 const hemi = new THREE.HemisphereLight(0xdce3ee, 0x1b1e24, 0.55);
 scene.add(hemi);
 
-// Subtle studio floor disc + contact shadow catcher
-const floorDisc = new THREE.Mesh(
-  new THREE.CircleGeometry(7.5, 64),
-  new THREE.MeshStandardMaterial({
-    color: 0x181b20,
-    roughness: 0.88,
-    metalness: 0.05,
-  })
-);
-floorDisc.rotation.x = -Math.PI * 0.5;
-floorDisc.position.y = -0.002;
-floorDisc.receiveShadow = true;
-scene.add(floorDisc);
-
+// Seamless studio contact shadow catcher on infinite #14161a floor
 const shadowCatcher = new THREE.Mesh(
-  new THREE.PlaneGeometry(12, 12),
-  new THREE.ShadowMaterial({ opacity: 0.44 })
+  new THREE.PlaneGeometry(16, 16),
+  new THREE.ShadowMaterial({ opacity: 0.42 })
 );
 shadowCatcher.rotation.x = -Math.PI * 0.5;
 shadowCatcher.position.y = -0.0005;

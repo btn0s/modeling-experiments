@@ -108,7 +108,7 @@ fs.writeFileSync(path.join(OUT, 'favicon.ico'), Buffer.from(MINIMAL_ICO_B64, 'ba
 // 1. Hub index + curated hero & process-finding assets
 copyFile('site/index.html', 'index.html');
 copyFile('experiments/01-aks74u-threejs/renders/after_final/final_quarter_studio.jpg', 'assets/01-aks74u-threejs-hero.jpg');
-copyFile('experiments/02-orange-concept-coupe/renders/final/full_01_front_34.png', 'assets/02-coupe-hero.png');
+copyFile('site/assets/02-coupe-hero.jpg', 'assets/02-coupe-hero.jpg');
 copyFile('experiments/03-aks74u-blender/renders/serrana-late-sun.jpg', 'assets/03-serrana-hero.jpg');
 
 copyFile('experiments/02-orange-concept-coupe/renders/diag_joins/ws_base.png', 'assets/finding-clay-before.png');

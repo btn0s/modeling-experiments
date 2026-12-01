@@ -232,7 +232,7 @@ function updateFrustumOffset() {
   if (!state.hideUi && w > 860 && state.view !== 'fps') {
     // Optically center the weapon in the open canvas to the right of the left control panel.
     // FPS keeps a true-centre frustum so the sight line stays on screen centre (viewmodel sits bottom-right).
-    camera.setViewOffset(w, h, -110, 0, w, h);
+    camera.setViewOffset(w, h, -122, 0, w, h);
   } else {
     camera.clearViewOffset();
   }
@@ -343,7 +343,7 @@ export function setCameraPreset(preset) {
   } else {
     // 3/4 inspection hero view (centered cleanly even when HUD sidebars are visible)
     camera.fov = 35;
-    const mult = state.exploded ? 1.28 : state.hideUi ? 1.0 : 1.12;
+    const mult = state.exploded ? 1.28 : state.hideUi ? 1.0 : 1.22;
     camera.position.set(-0.48 * mult, 0.23 * mult, 0.96 * mult);
     controls.target.set(-0.04, -0.02, 0.0);
     ground.visible = !state.exploded;
