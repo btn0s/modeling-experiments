@@ -2,6 +2,8 @@
 
 A complete game-ready hard-surface weapon asset (**43,945 triangles**, **47 meshes**, **7 shared PBR materials**, **13 embedded 1K/2K PNG maps**, plus **LOD1** and **Collision** `.glb` variants) authored **100% in procedural JavaScript / Three.js** without external 3D modeling software, refined iteratively against a single handheld reference photograph, and verified end-to-end in both Three.js `GLTFLoader` and headless **Blender 5.2 LTS**.
 
+**Live 3D Inspection Viewer:** **[modeling-experiments.pages.dev/01-aks74u-threejs/](https://modeling-experiments.pages.dev/01-aks74u-threejs/)** · [All Experiments Hub](https://modeling-experiments.pages.dev)
+
 | Primary Reference Photograph (`reference.jpg`) | Final Programmatic Three.js Asset (`43,945` tris) |
 |---|---|
 | ![Primary Reference Photograph](./reference.jpg) | ![Final Refined PBR Asset](./renders/after_final/after_reference.jpg) |

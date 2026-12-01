@@ -2,6 +2,8 @@
 
 Reconstructing a sleek, retro-modern wedge/fastback concept coupe (`4.30 m` overall length, mid-engine louvered fastback, pop-up headlamp lids, recessed 3-opening front fascia, gull-wing M-diffuser, and cambered GT wing) **entirely from code in headless Blender (`bpy` + `bmesh`)** from six 2D concept-art views — evolving from a loose multi-panel first attempt into a **mathematically unified all-quad Catmull-Clark SubD unibody** verified at **4× macro zoom** and **uniform-scale silhouette overlays**.
 
+**Live 3D Studio Viewer:** **[modeling-experiments.pages.dev/02-orange-concept-coupe/](https://modeling-experiments.pages.dev/02-orange-concept-coupe/)** · [All Experiments Hub](https://modeling-experiments.pages.dev)
+
 ![Six-View Reference vs. Final Verified Neutral Clay Model](./renders/prop_final/full_clay_side_by_side.png)
 *Left: Original 6-view concept art (`./ref_views/`). Right: Final QA-verified (`0` mesh/manifold errors across 33 objects) neutral-clay Blender Cycles reconstruction (`./renders/prop_final/full_clay_side_by_side.png`) rendered under locked cameras and broad-highlight studio lighting.*
 
@@ -52,6 +54,7 @@ The procedural build is organized as a modular Python package executed headlessl
 ├── scripts/
 │   ├── make_landmark_overlay.py # Uniform-scale body-length silhouette & axle/roof/cowl landmark analyzer
 │   └── make_zoom_audit.py       # Automated 12-zone 4x side-by-side macro crop & contact-grid generator
+├── viewer/                      # Interactive Three.js studio orbit viewer (Vite + GLB + process boards)
 ├── ref_views/                   # Six 2D concept-art reference views
 └── renders/                     # Curated progression sheets, join diagnostics, overlays & 12-zone audit boards
 ```
@@ -191,4 +194,23 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/make_landmark_overl
 
 # 5. Regenerate all 12 matched 4x macro zoom pairs & 3 inspection grids:
 blender -b --factory-startup --python-exit-code 1 -P scripts/make_zoom_audit.py
+```
+
+---
+
+## 6. Interactive 3D Studio Viewer (`./viewer/`)
+
+`./viewer/` packages a lightweight Three.js + Vite studio orbit viewer around `public/orange_concept_coupe.glb` (exported directly from `orange_concept_coupe.blend` with applied Catmull-Clark limit-surface normals) alongside standalone HTML process boards (`./viewer/public/boards/geo_comparison.html` and `./viewer/public/boards/zoom_audit.html`):
+
+- **Camera Views**: `3/4 Front` (default), `Side`, `Front`, `3/4 Rear`, and `Top` — matched to the locked orthographic/perspective reference angles, with full `OrbitControls` inspection.
+- **Finish Modes**: Toggle live between **Concept Orange** (metallic tangerine clearcoat `MeshPhysicalMaterial`, dark glazing, gunmetal alloys, satin rubber, and DRL/tail emitters) and **Satin Clay** (neutral gray SubD curvature inspection shader), plus **Wireframe** cage overlay.
+- **Deterministic Inspection API**: Exposes `window.__COUPE_VIEWER__` (`ready`, `getStats()`, `setCameraPreset(preset)`, `configure({ view, clay, wireframe, hideUi })`) and URL query parameters (`?view=side&clay=1&wire=1&ui=0`).
+
+```bash
+cd viewer
+npm install
+npm run dev
+
+# Production static bundle (for Cloudflare Pages / subpath hosting):
+npx vite build --base=/02-orange-concept-coupe/
 ```

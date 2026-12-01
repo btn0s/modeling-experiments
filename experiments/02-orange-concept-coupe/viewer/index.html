@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orange Concept Coupe — SubD Studio Viewer</title>
+    <style>
+      :root {
+        --bg: #14161a;
+        --panel: rgba(22, 25, 31, 0.88);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --text: #eceff4;
+        --muted: #939ba8;
+        --active-bg: #f1f5f9;
+        --active-fg: #0f172a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", sans-serif;
+        font-size: 12px;
+        -webkit-font-smoothing: antialiased;
+      }
+      #viewport {
+        position: fixed;
+        inset: 0;
+      }
+      .hud {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+        inset: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .hud.hidden {
+        display: none !important;
+      }
+      .panel {
+        pointer-events: auto;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        width: 240px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+      }
+      .back-link {
+        display: inline-block;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 11px;
+        margin-bottom: 8px;
+        transition: color 0.12s ease;
+      }
+      .back-link:hover {
+        color: var(--text);
+      }
+      .panel-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 2px 0;
+        letter-spacing: -0.01em;
+      }
+      .panel-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0 0 12px 0;
+      }
+      .section-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 12px 0 6px 0;
+      }
+      .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+      }
+      .btn-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      button {
+        appearance: none;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 11px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--border-hover);
+      }
+      button.active {
+        background: var(--active-bg);
+        color: var(--active-fg);
+        border-color: var(--active-bg);
+        font-weight: 600;
+      }
+      .board-links {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .board-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 500;
+        transition: background 0.12s ease, border-color 0.12s ease;
+      }
+      .board-link:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: var(--border-hover);
+      }
+      .board-link span:last-child {
+        color: var(--muted);
+      }
+      .stats-panel {
+        width: 214px;
+      }
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        font-size: 11px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+      .stat-val {
+        font-family: "SF Mono", Menlo, monospace;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+      @media (max-width: 720px) {
+        .stats-panel {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <div class="hud" id="hud">
+      <div class="panel">
+        <a class="back-link" href="../">← All Experiments</a>
+        <div class="panel-title">Orange Concept Coupe</div>
+        <div class="panel-sub" id="subtitle-status">Pure-Quad SubD · 4.30 m</div>
+
+        <div class="section-label">Camera Views</div>
+        <div class="btn-grid cols-3" id="camera-buttons">
+          <button data-view="front34" class="active">3/4 Front</button>
+          <button data-view="side">Side</button>
+          <button data-view="front">Front</button>
+          <button data-view="rear34">3/4 Rear</button>
+          <button data-view="top">Top</button>
+        </div>
+
+        <div class="section-label">Finish Mode</div>
+        <div class="btn-grid">
+          <button data-finish="orange" class="active">Concept Orange</button>
+          <button data-finish="clay">Satin Clay</button>
+        </div>
+        <div class="btn-grid" style="margin-top: 5px; grid-template-columns: 1fr;">
+          <button id="btn-wire">Wireframe</button>
+        </div>
+
+        <div class="section-label">Process Boards</div>
+        <div class="board-links">
+          <a class="board-link" href="./boards/geo_comparison.html">
+            <span>Clay &amp; Join Comparison</span>
+            <span>→</span>
+          </a>
+          <a class="board-link" href="./boards/zoom_audit.html">
+            <span>12-Zone 4× Macro Audit</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel stats-panel">
+        <div class="section-label" style="margin-top: 0">Asset Telemetry</div>
+        <div class="stat-row"><span>Triangles</span><span class="stat-val" id="stat-tris">—</span></div>
+        <div class="stat-row"><span>Meshes</span><span class="stat-val" id="stat-meshes">—</span></div>
+        <div class="stat-row"><span>Materials</span><span class="stat-val" id="stat-mats">—</span></div>
+        <div class="stat-row"><span>Wheelbase</span><span class="stat-val">0.616 L</span></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

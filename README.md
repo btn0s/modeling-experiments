@@ -2,6 +2,8 @@
 
 An open engineering notebook exploring **code-driven and agent-verified 3D modeling, surfacing, and real-time staging** across three complementary technical stacks: pure procedural **Three.js** geometry + glTF 2.0 ORM generation, pure-quad Catmull-Clark SubD automotive surfacing in headless **Blender `bpy`**, and multi-part polygon modeling + `BVHTree` object-space texture baking staged in **Three.js WebGPU + TSL**.
 
+**Live Interactive Showcase:** **[modeling-experiments.pages.dev](https://modeling-experiments.pages.dev)** — [01 · Three.js AKS-74U Viewer](https://modeling-experiments.pages.dev/01-aks74u-threejs/) · [02 · SubD Coupe Viewer](https://modeling-experiments.pages.dev/02-orange-concept-coupe/) · [03 · *Serrana Passage* WebGPU Stage](https://modeling-experiments.pages.dev/03-aks74u-blender/)
+
 | [01 · Programmatic AKS-74U (`Three.js`)](./experiments/01-aks74u-threejs/README.md) | [02 · Orange Concept Coupe (`Blender bpy` SubD)](./experiments/02-orange-concept-coupe/README.md) | [03 · Multi-Part AKS-74U & *Serrana Passage* (`Blender` + `WebGPU`)](./experiments/03-aks74u-blender/README.md) |
 | :---: | :---: | :---: |
 | ![Experiment 01 Three.js AKS-74U](./experiments/01-aks74u-threejs/renders/after_final/after_reference.jpg) | ![Experiment 02 Blender SubD Coupe](./experiments/02-orange-concept-coupe/renders/prop_final/full_clay_side_by_side.png) | ![Experiment 03 Serrana Passage WebGPU](./experiments/03-aks74u-blender/renders/serrana-late-sun.jpg) |
@@ -94,11 +96,17 @@ Dark firearms and automotive trim look washed-out when assigned uniform mid-meta
 modeling-experiments/
 ├── README.md                          # Cross-experiment process thesis, comparisons & lessons learned
 ├── LICENSE                            # MIT License
+├── package.json                       # Static site build entry (`npm run build` -> `_site/`)
+├── site/
+│   └── index.html                     # Public showcase hub deployed to modeling-experiments.pages.dev
+├── scripts/
+│   ├── buildPagesSite.mjs             # Multi-viewer Cloudflare Pages bundler & <25 MiB verifier
+│   └── verifyPagesOnDevbox.mjs        # Remote headless WebGL/WebGPU route & asset verifier
 ├── docs/
 │   └── EXPERIMENT_TEMPLATE.md         # Checklist & README template for new modeling experiments
 └── experiments/
     ├── 01-aks74u-threejs/             # Procedural Three.js AKS-74U + 1K/2K packed ORM + inspection viewer
-    ├── 02-orange-concept-coupe/       # Headless Blender bpy PCHIP + pure-quad SubD concept coupe
+    ├── 02-orange-concept-coupe/       # Headless Blender bpy PCHIP + pure-quad SubD coupe + studio viewer
     └── 03-aks74u-blender/             # Multi-part Blender AKS-74U + BVHTree baker + WebGPU TSL stage
 ```
 

@@ -2,6 +2,8 @@
 **/node_modules/
 **/dist/
 **/.vercel/
+**/.wrangler/
+_site/
 
 # Blender & Python artifacts
 **/*.blend1

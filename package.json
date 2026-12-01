@@ -1,0 +1,9 @@
+{
+  "name": "modeling-experiments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/buildPagesSite.mjs",
+    "build:strict": "node scripts/buildPagesSite.mjs --require-all"
+  }
+}

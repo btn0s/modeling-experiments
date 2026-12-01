@@ -4,6 +4,8 @@
 
 An end-to-end weapon-prop modeling, procedural high-to-low texture baking, and real-time WebGPU look-development experiment. Starting from a 17,339-frame study of a traditional polygon-modeling timelapse, this project reconstructs a modernized tactical AKS-74U (`1П87` holographic optic, knurled multi-band suppressor shroud, slotted Zenitco-style furniture, and 5.45×39mm plum magazine) as **52 separate functional parts in Blender**, bakes an object-space procedural finish onto a **13,164-triangle** game mesh, and stages the asset inside ***Serrana Passage*** — an interactive Three.js WebGPU + TSL coastal-expedition diorama.
 
+**Live WebGPU Tabletop Stage:** **[modeling-experiments.pages.dev/03-aks74u-blender/](https://modeling-experiments.pages.dev/03-aks74u-blender/)** · [All Experiments Hub](https://modeling-experiments.pages.dev)
+
 ---
 
 ## 1. Overview & Pipeline Arc

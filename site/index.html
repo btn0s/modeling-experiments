@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#111317" />
+    <title>Modeling Experiments — Programmatic &amp; Agent-Verified 3D Pipelines</title>
+    <meta
+      name="description"
+      content="Three 3D modeling experiments across procedural Three.js BufferGeometry, headless Blender Python subdivision surfacing, and Blender-to-WebGPU TSL baking."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111317;
+        --surface: #171a20;
+        --surface-hover: #1b1f27;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --text: #eef1f6;
+        --muted: #98a1b0;
+        --dim: #6e7787;
+        --btn-bg: #f1f4f9;
+        --btn-fg: #0e1116;
+        --btn-hover: #dde3ed;
+        --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 44px 24px 72px;
+      }
+
+      /* Header */
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 32px;
+      }
+
+      .site-title {
+        margin: 0 0 6px 0;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .site-subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 660px;
+      }
+
+      .repo-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .repo-link:hover {
+        border-color: var(--border-hover);
+        background: var(--surface-hover);
+      }
+
+      .repo-link svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      /* Experiment 3-Column Grid */
+      .exp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .exp-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .exp-card:hover {
+        border-color: var(--border-hover);
+        background: var(--surface-hover);
+      }
+
+      .hero-link {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 7 / 5;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+      }
+
+      .hero-link.hero-01 {
+        background: #161a1e;
+      }
+
+      .hero-link.hero-01 img {
+        display: block;
+        width: 100%;
+        height: 112%;
+        margin-top: -6%;
+        object-fit: cover;
+        object-position: 50% 100%;
+      }
+
+      .hero-link.hero-02 {
+        background: #fbfbfb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 3.5%;
+      }
+
+      .hero-link.hero-02 img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .hero-link.hero-03 {
+        background: #26241c;
+      }
+
+      .hero-link.hero-03 img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 52%;
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 16px 16px 15px;
+      }
+
+      .card-title {
+        margin: 0 0 4px 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+      }
+
+      .card-spec {
+        margin: 0 0 11px 0;
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .card-summary {
+        margin: 0 0 16px 0;
+        font-size: 13px;
+        line-height: 1.52;
+        color: #c7ceda;
+        flex: 1;
+      }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 12px;
+        border-radius: 6px;
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.14s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--btn-hover);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--border-hover);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .boards-row {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .boards-sep {
+        color: var(--dim);
+        user-select: none;
+      }
+
+      .boards-label {
+        color: var(--dim);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .boards-row a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.14s ease;
+      }
+
+      .boards-row a:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Process Findings Strip */
+      .findings-section {
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .section-sub {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .findings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .finding-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .thumb-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .thumb-box {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .thumb-img-wrap {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #14171c;
+      }
+
+      .thumb-img-wrap img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .thumb-cap {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      .finding-title {
+        margin: 0 0 3px 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .finding-copy {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #bcc4d2;
+      }
+
+      @media (max-width: 960px) {
+        .exp-grid {
+          grid-template-columns: 1fr;
+          max-width: 560px;
+        }
+        .findings-grid {
+          grid-template-columns: 1fr;
+          max-width: 560px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          padding: 28px 16px 52px;
+        }
+        .site-header {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .card-actions {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <div>
+          <h1 class="site-title">Modeling Experiments</h1>
+          <p class="site-subtitle">
+            Programmatic Three.js, headless Blender Python, and WebGPU TSL asset pipelines verified against multi-angle geometry and shading gates.
+          </p>
+        </div>
+        <a
+          class="repo-link"
+          href="https://github.com/btn0s/modeling-experiments"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+            ></path>
+          </svg>
+          <span>btn0s/modeling-experiments</span>
+        </a>
+      </header>
+
+      <section class="exp-grid" aria-label="Experiments">
+        <!-- 01 -->
+        <article class="exp-card">
+          <a class="hero-link hero-01" href="./01-aks74u-threejs/">
+            <img
+              src="./assets/01-aks74u-threejs-hero.jpg"
+              alt="01 Tactical AKS-74U Three.js 3/4 studio render"
+              loading="eager"
+            />
+          </a>
+          <div class="card-body">
+            <h2 class="card-title">01 · Tactical AKS-74U</h2>
+            <p class="card-spec">Three.js · 43,945 tris · Packed ORM</p>
+            <p class="card-summary">
+              Procedural Zenitco carbine built in pure Three.js BufferGeometry with analytical loft normals, swirled AG-4S Bakelite, and dielectric/metallic ORM separation. Includes pass scrubbing, LOD switching, and in-browser GLB export.
+            </p>
+            <div class="card-actions">
+              <a class="btn-primary" href="./01-aks74u-threejs/">Launch 3D Viewer</a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/btn0s/modeling-experiments/tree/main/experiments/01-aks74u-threejs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Process &amp; Post-Mortem ↗</a>
+            </div>
+            <div class="boards-row">
+              <span class="boards-label">Boards</span>
+              <a href="./01-aks74u-threejs/materials_pass_board.html">Materials</a>
+              <span class="boards-sep" aria-hidden="true">·</span>
+              <a href="./01-aks74u-threejs/v2_restored_board.html">Geometry</a>
+              <span class="boards-sep" aria-hidden="true">·</span>
+              <a href="./01-aks74u-threejs/board.html">6-Zone Audit</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="exp-card">
+          <a class="hero-link hero-02" href="./02-orange-concept-coupe/">
+            <img
+              src="./assets/02-coupe-hero.png"
+              alt="02 Orange Concept Coupe 3/4 front studio render"
+              loading="eager"
+            />
+          </a>
+          <div class="card-body">
+            <h2 class="card-title">02 · Orange Concept Coupe</h2>
+            <p class="card-spec">Blender bpy · Pure-Quad SubD · 33 meshes</p>
+            <p class="card-summary">
+              Mid-engine wedge coupe generated from locked 6-view orthographic references in headless Blender Python using pure-quad Catmull-Clark cages. Cleared a 12-zone neutral-clay surfacing audit before clearcoat shading.
+            </p>
+            <div class="card-actions">
+              <a class="btn-primary" href="./02-orange-concept-coupe/">Launch 3D Viewer</a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/btn0s/modeling-experiments/tree/main/experiments/02-orange-concept-coupe"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Process &amp; Post-Mortem ↗</a>
+            </div>
+            <div class="boards-row">
+              <span class="boards-label">Boards</span>
+              <a href="./02-orange-concept-coupe/boards/showcase.html">Studio Sheet</a>
+              <span class="boards-sep" aria-hidden="true">·</span>
+              <a href="./02-orange-concept-coupe/boards/geo_comparison.html">Clay</a>
+              <span class="boards-sep" aria-hidden="true">·</span>
+              <a href="./02-orange-concept-coupe/boards/zoom_audit.html">12-Zone Macro</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="exp-card">
+          <a class="hero-link hero-03" href="./03-aks74u-blender/">
+            <img
+              src="./assets/03-serrana-hero.jpg"
+              alt="03 Serrana Passage AKS-74U tabletop render"
+              loading="eager"
+            />
+          </a>
+          <div class="card-body">
+            <h2 class="card-title">03 · Serrana Passage AKS-74U</h2>
+            <p class="card-spec">Blender + WebGPU TSL · 13,164 game tris</p>
+            <p class="card-summary">
+              High-to-low game prop authored in Blender 5.2, baked from bevel-shaded high-poly parts into 2K tangent-space normals and wear masks, and staged in a Three.js WebGPU TSL tabletop scene with click-to-focus inspection.
+            </p>
+            <div class="card-actions">
+              <a class="btn-primary" href="./03-aks74u-blender/">Launch 3D Viewer</a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/btn0s/modeling-experiments/tree/main/experiments/03-aks74u-blender"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Process &amp; Post-Mortem ↗</a>
+            </div>
+            <div class="boards-row">
+              <span class="boards-label">Boards</span>
+              <a href="./03-aks74u-blender/boards/Match.html">Reference Match</a>
+              <span class="boards-sep" aria-hidden="true">·</span>
+              <a href="./03-aks74u-blender/boards/Preview.html">Build Stages</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="findings-section" aria-labelledby="findings-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="findings-heading">Process Findings</h2>
+          <p class="section-sub">Failure modes isolated across all three pipelines and the gates that caught them.</p>
+        </div>
+
+        <div class="findings-grid">
+          <!-- Finding 1 -->
+          <article class="finding-card">
+            <div class="thumb-pair">
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-clay-before.png" alt="Unsealed A-pillar and cowl gap in clay" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">Before · Unsealed cowl join</figcaption>
+              </figure>
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-clay-after.jpg" alt="Flush pure-quad A-pillar and cowl join in clay" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">After · Flush pure-quad cowl</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3 class="finding-title">Clay Surfacing Gate</h3>
+              <p class="finding-copy">
+                Metallic paint and dark studio reflections hide open seams and wavy curvature. Locking geometry in matte neutral clay across fixed cameras caught A-pillar daylight gaps before shader work began.
+              </p>
+            </div>
+          </article>
+
+          <!-- Finding 2 -->
+          <article class="finding-card">
+            <div class="thumb-pair">
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-unproj-before.jpg" alt="Bloated slab pistol grip over-fit to a single camera" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">Before · Single-view slab grip</figcaption>
+              </figure>
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-unproj-after.jpg" alt="Contoured Bakelite pistol grip and crisp receiver bends" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">After · Multi-view contoured grip</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3 class="finding-title">Single-Photo Unprojection Trap</h3>
+              <p class="finding-copy">
+                Matching silhouettes against one perspective photo inflated cross-sections along the camera ray. Requiring simultaneous front, side, top, and first-person checks prevented slabbed grips and rounded creases.
+              </p>
+            </div>
+          </article>
+
+          <!-- Finding 3 -->
+          <article class="finding-card">
+            <div class="thumb-pair">
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-normals-before.jpg" alt="Diagonal zipper normal artifact on stamped dust cover" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">Before · Averaged face normals</figcaption>
+              </figure>
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-normals-after.jpg" alt="Smooth analytical loft normals on stamped dust cover" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">After · Analytical loft normals</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3 class="finding-title">Analytical Loft Normals</h3>
+              <p class="finding-copy">
+                Calling <code>computeVertexNormals()</code> across transitions from flat walls into compound-curved domes creates diagonal shading zippers. Analytic tangent×rail normals kept stamped receiver shoulders smooth.
+              </p>
+            </div>
+          </article>
+
+          <!-- Finding 4 -->
+          <article class="finding-card">
+            <div class="thumb-pair">
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-orm-before.jpg" alt="Uniform gray metallic specular wash before ORM pass" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">Before · Uniform metallic sheen</figcaption>
+              </figure>
+              <figure class="thumb-box">
+                <div class="thumb-img-wrap">
+                  <img src="./assets/finding-orm-after.jpg" alt="Separated anodized aluminum, oiled phosphate steel, and Bakelite" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">After · Packed ORM + dark HDRI</figcaption>
+              </figure>
+            </div>
+            <div>
+              <h3 class="finding-title">Dielectric / Metallic ORM Separation</h3>
+              <p class="finding-copy">
+                Assigning metallic F0 to polymer, rubber, or phenolic resin washes dark assemblies in uniform gray glare. Enforcing <code>metalness: 0</code> on dielectrics with packed cavity AO separated steel, anodizing, and Bakelite.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
