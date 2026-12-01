@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      @media (max-width: 680px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #14171c;
+      }
+      .frame.ar-ref {
+        aspect-ratio: 2000 / 1721;
+      }
+      .frame.ar-top {
+        aspect-ratio: 7 / 5;
+      }
+      .frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .frame.ar-ref img,
+      .frame.ar-top img {
+        height: 100%;
+        object-fit: contain;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground, #6b7280);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      figcaption strong {
+        color: var(--foreground, #111827);
+        font-weight: 600;
+      }
+      figcaption span.meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 -10px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">Full Assembly PBR · Previous (v2) vs. Restored v2 + Clean Mechanical Details</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/compare_v2_v3/v2_pbr_full.jpg" alt="Previous v2 PBR" /></div>
+          <figcaption><span><strong>Previous (v2)</strong> · 0.917 m baseline</span><span class="meta">39,846 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_final/after_reference.jpg" alt="Restored v2 PBR with Clean Details" /></div>
+          <figcaption><span><strong>Restored v2 + Clean Details</strong> · crisp creases &amp; surgical ports</span><span class="meta">41,663 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Full Assembly Neutral-Gray Clay · Previous (v2) vs. Restored Clay</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/compare_v2_v3/v2_clay_full.jpg" alt="Previous v2 Clay" /></div>
+          <figcaption><span><strong>Previous (v2 Clay)</strong></span><span class="meta">39,826 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_gray/gray_reference.jpg" alt="Restored v2 Clay" /></div>
+          <figcaption><span><strong>Restored Clay</strong> · 100% positive signed volumes</span><span class="meta">41,643 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">1:1 Component Strips · Previous (v2) | Restored + Clean Details (Identical Pixel Rectangles)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_pistol_grip.jpg" alt="Pistol Grip and Dust Cover Restored" /></div>
+          <figcaption><span><strong>Bakelite Grip &amp; Crisp Dust Cover</strong> · exact v2 grip + sharp cover bends &amp; shallow rib</span><span class="meta">460×520</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_foregrip.jpg" alt="Foregrip and B-12 T-Slots Restored" /></div>
+          <figcaption><span><strong>Stubby RK Foregrip &amp; Б-12 T-Slots</strong> · 50 mm foregrip + open 5.3 mm T-slot undercuts</span><span class="meta">380×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_eotech.jpg" alt="EOTech and Krink Ears Restored" /></div>
+          <figcaption><span><strong>Square-Window EOTech &amp; Krink Ears</strong> · crisp v2 hood + D-shaped rear-sight ears</span><span class="meta">460×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_handguard_perst.jpg" alt="Handguard Perst and Detent Restored" /></div>
+          <figcaption><span><strong>Б-11/Б-12, Перст-4 &amp; Detent Plunger</strong> · outward wood normals + sight detent pin</span><span class="meta">480×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_stock.jpg" alt="PT-3 Stock and Smooth Zenit Boss Restored" /></div>
+          <figcaption><span><strong>ПТ-3 Stock &amp; Smooth ЗЕНИТ Boss</strong> · crisp v2 C-lip + cog-free concentric medallion</span><span class="meta">460×500</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/restored_v2/res_fps.jpg" alt="First Person View Restored" /></div>
+          <figcaption><span><strong>Right-Handed FPS (`-Z` Wall)</strong> · smooth arch, sharp creases, 3-pocket dovetail &amp; hinge</span><span class="meta">600×520</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Top Deck Controls &amp; Unclipped Top Elevation</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-top"><img src="./renders/restored_v2/res_top.jpg" alt="Perst-4 Top Controls Crop" /></div>
+          <figcaption><span><strong>Top Deck (`Перст-4` Controls)</strong> · 3D ribbed fire pad, rotary selector &amp; LED bezel</span><span class="meta">580×280</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-top"><img src="./renders/after_final/final_top.jpg" alt="Full Top Elevation" /></div>
+          <figcaption><span><strong>Top Elevation</strong> · full 0.917 m span centered &amp; unclipped</span><span class="meta">1400×1000</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

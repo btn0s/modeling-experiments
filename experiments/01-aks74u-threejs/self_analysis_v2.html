@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      @media (max-width: 620px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #111317;
+      }
+      .frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground, #6b7280);
+      }
+      figcaption strong {
+        color: var(--foreground, #111827);
+        font-weight: 600;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 -8px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">Global 1:1 alignment and drift check (reference.jpg vs. after_reference.jpg, 2000×1721)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/overlay_50pct.jpg" alt="50/50 blend of photo and render" /></div>
+          <figcaption><strong>50% blend.</strong> Ghosting shows where parts drift.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/overlay_edges.jpg" alt="Photo with render edges overlaid" /></div>
+          <figcaption><strong>Edge overlay.</strong> Cyan is the render silhouette, amber its feature edges. Bore, can, mag and stock align. The optic, Перст-4 and РП-1 sit 50–90 px rearward; the grip sits ~65 px forward.</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Tight 1:1 macro pairs (Photo | Current PBR, identical pixel rectangles)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z1_foregrip_pair.jpg" alt="Foregrip pair" /></div>
+          <figcaption><strong>Z1 Foregrip + Б-12.</strong> Shaft too narrow under the rear screw; glossy black vs. matte slate; shallow rail teeth.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z2_perst_hg_pair.jpg" alt="Perst-4 pair" /></div>
+          <figcaption><strong>Z2 Перст-4 + Б-12 + sight.</strong> EAC decal should be a vertical ПР monogram; zenitco text missing on the Б-12 bar.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z3_optic_rp1_pair.jpg" alt="Optic pair" /></div>
+          <figcaption><strong>Z3 EOTech + mount + РП-1.</strong> Olive box vs. charcoal hood; no tall Krink ear lobe; crushed pockets; РП-1 has an invented ring.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z4_recv_grip_pair.jpg" alt="Receiver pair" /></div>
+          <figcaption><strong>Z4 Receiver + grip.</strong> Green steel vs. charcoal; dust-cover trench too deep; rivets tiny; checkering too fine; grip narrow.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z5_stock_pair.jpg" alt="Stock pair" /></div>
+          <figcaption><strong>Z5 ПТ-3 stock.</strong> Value contrast inverted (pad lighter than aluminium); glossy cheek streak; toothed ЗЕНИТ cap.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z6_mag_pair.jpg" alt="Magazine pair" /></div>
+          <figcaption><strong>Z6 Magazine.</strong> Hairline ribs and dead-flat black vs. proud ribs and satin olive-grey sheen.</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">3D self-audit (first-person and top view)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z7_fps_left_crop.jpg" alt="FPS left-side crop" /></div>
+          <figcaption><strong>Z7 FPS −Z wall.</strong> Faceted reflection on the 55° dust-cover slope; bare left side-rail and trunnion.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v2/z8_top_crop.jpg" alt="Top view crop" /></div>
+          <figcaption><strong>Z8 Top view.</strong> EOTech top is a flat card; Перст-4 deck has no fire button, mode switch or indicator.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

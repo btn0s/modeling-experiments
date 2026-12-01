@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      @media (max-width: 680px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #14171c;
+      }
+      .frame.ar-ref {
+        aspect-ratio: 2000 / 1721;
+      }
+      .frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .frame.ar-ref img {
+        height: 100%;
+        object-fit: contain;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground, #6b7280);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      figcaption strong {
+        color: var(--foreground, #111827);
+        font-weight: 600;
+      }
+      figcaption span.meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 -10px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">Full Assembly PBR · Previous Round (v2) vs. Current Round (v3)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/compare_v2_v3/v2_pbr_full.jpg" alt="Previous Round v2 PBR" /></div>
+          <figcaption><span><strong>Previous Round (v2)</strong> · before outline-matching</span><span class="meta">39,846 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_final/after_reference.jpg" alt="Current Round v3 PBR" /></div>
+          <figcaption><span><strong>Current Round (v3)</strong> · outline-matched geometry</span><span class="meta">42,748 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Full Assembly Neutral-Gray Clay · Previous Round (v2) vs. Current Round (v3)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/compare_v2_v3/v2_clay_full.jpg" alt="Previous Round v2 Clay" /></div>
+          <figcaption><span><strong>Previous Round (v2 Clay)</strong></span><span class="meta">39,826 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_gray/gray_reference.jpg" alt="Current Round v3 Clay" /></div>
+          <figcaption><span><strong>Current Round (v3 Clay)</strong></span><span class="meta">42,728 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Component-Centered 1:1 Closeups · Previous (v2) | Current (v3)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_pistol_grip.jpg" alt="Pistol Grip and Dust Cover v2 vs v3" /></div>
+          <figcaption><span><strong>Bakelite Grip &amp; Dust Cover</strong> · rake, 3D checkering, pommel, cover rib &amp; rivets</span><span class="meta">460×520</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_foregrip.jpg" alt="Foregrip and B-12 Rail v2 vs v3" /></div>
+          <figcaption><span><strong>Vertical Foregrip &amp; Б-12 Rail</strong> · shaft chord, flush clamp, T-slot undercuts</span><span class="meta">380×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_eotech.jpg" alt="EOTech and Krink Mount v2 vs v3" /></div>
+          <figcaption><span><strong>EOTech, Battery &amp; Mount</strong> · D-shaped Krink sight ears, turret rims &amp; РП-1</span><span class="meta">460×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_handguard_perst.jpg" alt="Handguard and Perst-4 v2 vs v3" /></div>
+          <figcaption><span><strong>Б-11/Б-12, Перст-4 &amp; Front Sight</strong> · 56 mm plug/screw span, sight arch &amp; detent</span><span class="meta">480×380</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_stock.jpg" alt="PT-3 Stock v2 vs v3" /></div>
+          <figcaption><span><strong>ПТ-3 Stock Assembly</strong> · smooth concentric ЗЕНИТ boss, rolled C-lip &amp; flutes</span><span class="meta">460×500</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/compare_v2_v3/cmp_fps.jpg" alt="First Person View v2 vs v3" /></div>
+          <figcaption><span><strong>First-Person (`-Z` Receiver)</strong> · welded 55° cover, Warsaw Pact dovetail &amp; hinge</span><span class="meta">600×520</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .col-head {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, #666);
+    text-align: center;
+  }
+  .sheet {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius, 8px);
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+  }
+</style>
+</head>
+<body>
+  <div class="cols">
+    <div class="col-head">Original Concept Art</div>
+    <div class="col-head">Blender Reconstruction (Cycles 96 spp)</div>
+  </div>
+  <img class="sheet" src="comparison_side_by_side.jpg" alt="Side-by-side comparison of reference concept art and Blender render across all 6 views" />
+</body>
+</html>

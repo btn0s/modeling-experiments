@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <script>
+    window.addEventListener('error', function (event) {
+      if (!(event.target instanceof HTMLScriptElement)) return;
+      function showRetry() {
+        document.getElementById('load-state').hidden = true;
+        document.getElementById('error').hidden = false;
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showRetry, { once: true });
+      else showRetry();
+    }, true);
+  </script>
+  <link rel="icon" href="data:,"><meta name="theme-color" content="#26241c"><title>Serrana Passage · AKS-74U</title>
+  <link rel="preload" as="image" fetchpriority="high" href="./web-assets/passage-cover.webp">
+  <link rel="preload" as="fetch" crossorigin href="./web-assets/reference-prop.glb">
+  <link rel="preload" as="fetch" crossorigin href="./web-assets/serrana.glb">
+  <link rel="preload" as="fetch" crossorigin href="./web-assets/window.hdr">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <canvas id="viewport" tabindex="0" aria-label="Serrana Passage. Drag to orbit, scroll or pinch to zoom, and select a surface to inspect it up close. Select bare tabletop to pull back. Press Escape for the tabletop or L to change the light."></canvas>
+    <section id="splash" aria-label="Scene preview">
+      <img class="cover" src="./web-assets/passage-cover.webp" fetchpriority="high" alt="">
+      <div class="caption">
+        <h1>Serrana <em>Passage</em></h1>
+        <div id="load-state"><progress aria-label="Model downloads"></progress><span id="phase" role="status">Loading scene</span></div>
+      </div>
+    </section>
+    <div id="error" role="alert" hidden><span>The 3D view couldn’t load.</span> <button type="button" onclick="location.reload()">Retry</button></div>
+  </main>
+  <script type="module" src="/viewer.js"></script>
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      @media (max-width: 680px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #16191e;
+      }
+      .frame.ar-fps {
+        aspect-ratio: 680 / 560;
+      }
+      .frame.ar-ref {
+        aspect-ratio: 2000 / 1721;
+      }
+      .frame.ar-wide {
+        aspect-ratio: 7 / 5;
+      }
+      .frame.ar-close {
+        aspect-ratio: 4 / 3;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground, #6b7280);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      figcaption strong {
+        color: var(--foreground, #111827);
+        font-weight: 600;
+      }
+      figcaption span.meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 -10px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">1 · First-Person (`-Z`) 3 Red-Arrow Check · Before vs. After Materials, Wear &amp; Lighting</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-fps"><img src="./renders/materials_pass/before_fps_crop.jpg" alt="Before Materials Pass FPS" /></div>
+          <figcaption><span><strong>Before Materials Pass</strong> · cover zipper, uncut tang, milky HDRI</span><span class="meta">680×560</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-fps"><img src="./renders/materials_pass/after_fps_crop.jpg" alt="After Materials Pass FPS" /></div>
+          <figcaption><span><strong>After Materials, Wear &amp; Lighting</strong> · smooth shoulder, slotted tang, dark studio HDRI</span><span class="meta">680×560</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">2 · Full Assembly (`2000×1721` Reference Camera) · Before vs. After Materials Pass</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/materials_pass/before_mat_reference.jpg" alt="Before Materials Pass Reference" /></div>
+          <figcaption><span><strong>Before Materials Pass</strong> · flat uniform sheen</span><span class="meta">41,663 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_final/after_reference.jpg" alt="After Materials Pass Reference" /></div>
+          <figcaption><span><strong>After Materials Pass</strong> · packed ORM, cavity/edge wear &amp; softbox HDRI</span><span class="meta">43,945 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">3 · 3/4 Hero Inspection · Gunsmith Studio Softbox vs. Game Sun &amp; Sky</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_quarter_studio.jpg" alt="3/4 Studio Softbox Lighting" /></div>
+          <figcaption><span><strong>3/4 Hero · Studio Light</strong> · dark negative-fill softbox HDRI</span><span class="meta">Studio</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_quarter_game.jpg" alt="3/4 Game Sun Lighting" /></div>
+          <figcaption><span><strong>3/4 Hero · Game Light</strong> · directional sun + 2048 shadow bias</span><span class="meta">Game</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">4 · Macro Surface Finish, Packed ORM &amp; Edge-Wear Closeups</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_grip.jpg" alt="Swirled AG-4S Bakelite and Oiled Phosphate Steel" /></div>
+          <figcaption><span><strong>AG-4S Bakelite &amp; Oiled Steel</strong> · 2K phenolic swirl, crisp diamonds &amp; phosphate oil wipe</span><span class="meta">2K + ORM</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_handguard.jpg" alt="Anodized B-11 B-12 and Perst-4 PR Monogram" /></div>
+          <figcaption><span><strong>Anodized `Б-11`/`Б-12` &amp; `Перст-4`</strong> · `ПР` monogram, T-slot AO &amp; CNC edge wear</span><span class="meta">COLOR_0 + ORM</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_optic.jpg" alt="EOTech Dichroic Glass and RP-1" /></div>
+          <figcaption><span><strong>EOTech &amp; `РП-1`</strong> · dichroic glass, anodized hood vs. phosphate battery &amp; `zenitco.ru`</span><span class="meta">ORM + 2K Decal</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_stock.jpg" alt="PT-3 Stock Anodizing and Matte Rubber Buttpad" /></div>
+          <figcaption><span><strong>`ПТ-3` Stock Assembly</strong> · graphite anodizing vs. matte rubber pad &amp; smooth `ЗЕНИТ` boss</span><span class="meta">ORM + AO</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

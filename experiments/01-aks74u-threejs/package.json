@@ -1,0 +1,20 @@
+{
+  "name": "tactical-aks74u-asset",
+  "version": "1.0.0",
+  "description": "Modular procedural Three.js hard-surface game asset (Tactical AKS-74U custom build) and inspection viewer",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5179 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
+    "textures": "node scripts/generateTextures.mjs",
+    "export": "node scripts/exportGlb.mjs",
+    "verify": "node scripts/verifyGlb.mjs"
+  },
+  "dependencies": {
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,18 @@
+# Node & Bundlers
+**/node_modules/
+**/dist/
+**/.vercel/
+
+# Blender & Python artifacts
+**/*.blend1
+**/__pycache__/
+**/*.pyc
+
+# Archives & OS metadata
+**/*.zip
+**/.DS_Store
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example

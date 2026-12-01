@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      @media (max-width: 580px) {
+        .grid-2, .grid-3, .grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #202328;
+      }
+      .frame.ar-ref {
+        aspect-ratio: 2000 / 1721;
+      }
+      .frame.ar-wide {
+        aspect-ratio: 7 / 5;
+      }
+      .frame.ar-close {
+        aspect-ratio: 4 / 3;
+      }
+      .frame.ar-fg {
+        aspect-ratio: 340 / 310;
+      }
+      .frame.ar-sq {
+        aspect-ratio: 1 / 1;
+      }
+      .frame.ar-sq img {
+        object-fit: contain;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      figcaption {
+        font-size: 12px;
+        color: var(--muted-foreground, #6b7280);
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      figcaption span.meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 11px;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 4px 0 -12px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">Photograph vs. Matched Before &amp; After (Calibrated Reference Camera)</div>
+      <div class="grid-3">
+        <figure>
+          <div class="frame ar-ref"><img src="./reference.jpg" alt="Original Photograph" /></div>
+          <figcaption><span>Primary Photograph</span><span class="meta">Authority</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/baseline/before_reference.jpg" alt="Before Refinement Baseline" /></div>
+          <figcaption><span>Before (v1 Baseline)</span><span class="meta">36.6k</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_final/after_reference.jpg" alt="After Refinement Asset" /></div>
+          <figcaption><span>After (Refined Asset)</span><span class="meta">43.9k</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">1:1 Foregrip Crop (identical 340×310 px rectangle on all frames)</div>
+      <div class="grid-4">
+        <figure>
+          <div class="frame ar-fg"><img src="./renders/fg_ref_zoom.jpg" alt="Reference Foregrip" /></div>
+          <figcaption><span>Reference</span><span class="meta">Photo</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-fg"><img src="./renders/fg_before_zoom.jpg" alt="Before Foregrip" /></div>
+          <figcaption><span>Before · v1</span><span class="meta">Extruded slab</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-fg"><img src="./renders/fg_gray_zoom.jpg" alt="After Foregrip Gray" /></div>
+          <figcaption><span>After · Gray</span><span class="meta">Straight + 35° miter</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-fg"><img src="./renders/fg_after_zoom.jpg" alt="After Foregrip PBR" /></div>
+          <figcaption><span>After · PBR</span><span class="meta">2,180 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">6-Zone 1:1 Closeups (Reference left · Refined PBR right)</div>
+      <div class="grid-3">
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/A_stock_ref.jpg" alt="Ref Stock" /></div>
+            <div class="frame ar-sq"><img src="./.audit/A_stock_pbr.jpg" alt="After Stock" /></div>
+          </div>
+          <figcaption><span>A · ПТ-3 Stock</span><span class="meta">5,608 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/B_recv_grip_ref.jpg" alt="Ref Receiver" /></div>
+            <div class="frame ar-sq"><img src="./.audit/B_recv_grip_pbr.jpg" alt="After Receiver" /></div>
+          </div>
+          <figcaption><span>B · Receiver &amp; Grip</span><span class="meta">12,607 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/C_optic_ref.jpg" alt="Ref Optic" /></div>
+            <div class="frame ar-sq"><img src="./.audit/C_optic_pbr.jpg" alt="After Optic" /></div>
+          </div>
+          <figcaption><span>C · EOTech &amp; Mount</span><span class="meta">5,256 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/D_mag_ref.jpg" alt="Ref Magazine" /></div>
+            <div class="frame ar-sq"><img src="./.audit/D_mag_pbr.jpg" alt="After Magazine" /></div>
+          </div>
+          <figcaption><span>D · 5.45 Magazine</span><span class="meta">1,580 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/E_hg_perst_ref.jpg" alt="Ref Handguard" /></div>
+            <div class="frame ar-sq"><img src="./.audit/E_hg_perst_pbr.jpg" alt="After Handguard" /></div>
+          </div>
+          <figcaption><span>E · Б-11/Б-12 &amp; Перст-4</span><span class="meta">10,918 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair">
+            <div class="frame ar-sq"><img src="./.audit/F_front_supp_ref.jpg" alt="Ref Suppressor" /></div>
+            <div class="frame ar-sq"><img src="./.audit/F_front_supp_pbr.jpg" alt="After Suppressor" /></div>
+          </div>
+          <figcaption><span>F · Gas Block &amp; Can</span><span class="meta">5,796 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Neutral-Gray Geometry Verification (Before vs. After Assembly)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/baseline/before_clay.jpg" alt="Before Neutral Gray" /></div>
+          <figcaption><span>Before · Neutral Gray</span><span class="meta">v1 Forms</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_gray/gray_reference.jpg" alt="After Neutral Gray" /></div>
+          <figcaption><span>After · Neutral Gray</span><span class="meta">Refined Silhouette</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Component Closeups in Neutral Gray (Before vs. After + Oblique)</div>
+      <div class="grid-4">
+        <figure>
+          <div class="frame ar-close"><img src="./renders/baseline/before_grip.jpg" alt="Before Grip" /></div>
+          <figcaption><span>Grip · Before</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_grip.jpg" alt="After Grip Gray" /></div>
+          <figcaption><span>Grip · After (Gray)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_grip_oblique.jpg" alt="After Grip Oblique" /></div>
+          <figcaption><span>Grip · Oblique 3D</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_grip.jpg" alt="After Grip PBR" /></div>
+          <figcaption><span>Grip · Restrained PBR</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="frame ar-close"><img src="./renders/baseline/before_handguard.jpg" alt="Before Handguard" /></div>
+          <figcaption><span>Handguard · Before</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_handguard.jpg" alt="After Handguard Gray" /></div>
+          <figcaption><span>Handguard · After</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_handguard_oblique.jpg" alt="After Handguard Oblique" /></div>
+          <figcaption><span>Handguard · Oblique</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_final/after_handguard.jpg" alt="After Handguard PBR" /></div>
+          <figcaption><span>Handguard · PBR</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="frame ar-close"><img src="./renders/baseline/before_stock.jpg" alt="Before Stock" /></div>
+          <figcaption><span>Stock · Before</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_stock.jpg" alt="After Stock Gray" /></div>
+          <figcaption><span>Stock · After (Gray)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/baseline/before_optic.jpg" alt="Before Optic" /></div>
+          <figcaption><span>Optic · Before</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-close"><img src="./renders/after_gray/gray_optic.jpg" alt="After Optic Gray" /></div>
+          <figcaption><span>Optic · After (Gray)</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Multi-Angle, Lighting &amp; Exploded Inspection</div>
+      <div class="grid-3">
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_quarter_studio.jpg" alt="3/4 Studio Light" /></div>
+          <figcaption><span>3/4 View · Neutral Studio</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_quarter_game.jpg" alt="3/4 Game Light" /></div>
+          <figcaption><span>3/4 View · Game Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_fps.jpg" alt="First Person View" /></div>
+          <figcaption><span>First-Person View</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_right.jpg" alt="Right Elevation" /></div>
+          <figcaption><span>Right Side (+Z)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_left.jpg" alt="Left Elevation" /></div>
+          <figcaption><span>Left Side (-Z Inferred)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_top.jpg" alt="Top Elevation" /></div>
+          <figcaption><span>Top View</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">Hierarchy, LOD, Collision Proxy &amp; Viewer</div>
+      <div class="grid-4">
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_exploded.jpg" alt="Exploded Hierarchy" /></div>
+          <figcaption><span>Exploded 11-Part</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_lod1.jpg" alt="Reduced Detail LOD 1" /></div>
+          <figcaption><span>LOD 1 (26.8k tris)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_collision.jpg" alt="Collision Proxy" /></div>
+          <figcaption><span>Collision (144 tris)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-wide"><img src="./renders/after_final/final_viewer_ui.jpg" alt="Viewer Interface" /></div>
+          <figcaption><span>Inspection Viewer</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

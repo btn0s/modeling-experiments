@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .zones {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 4px 0;
+      }
+      @media (max-width: 620px) {
+        .zones {
+          grid-template-columns: 1fr;
+        }
+      }
+      .zone-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .zone-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--foreground, #111827);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .frame {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: var(--radius, 7px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.24));
+        background: #202328;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .note {
+        font-size: 11.5px;
+        line-height: 1.38;
+        color: var(--muted-foreground, #6b7280);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="zones">
+      <div class="zone-card">
+        <div class="zone-title">Zone A · PT-3 Stock Assembly (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/A_stock_ref.jpg" alt="Ref Stock" /></div>
+          <div class="frame"><img src="./.audit/A_stock_pbr.jpg" alt="Refined Stock" /></div>
+        </div>
+        <div class="note">Resolved: crease-free cheek crown with curled front C-lip flows into the ПТ-3 plate (label above circular hole + 3 open slots); 8 tight 45° flutes; black buttpad below the top-rear notch with bulbous pin-holed toe; stacked ЗЕНИТ monogram oriented 1:1. 5,608 tris.</div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-title">Zone B · Receiver, Cover &amp; Bakelite Grip (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/B_recv_grip_ref.jpg" alt="Ref Grip & Receiver" /></div>
+          <div class="frame"><img src="./.audit/B_recv_grip_pbr.jpg" alt="Refined Grip & Receiver" /></div>
+        </div>
+        <div class="note">Resolved: crisp 11×28 diamond checkering inside a stepped raised border, flat flared pommel lip (no dome glare), upper collar band; 55° rear dust-cover slope, 1.7 mm trigger guard, flared mag paddle, 3D spearhead selector. 12,607 tris.</div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-title">Zone C · EOTech &amp; Mount (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/C_optic_ref.jpg" alt="Ref Optic" /></div>
+          <div class="frame"><img src="./.audit/C_optic_pbr.jpg" alt="Refined Optic" /></div>
+        </div>
+        <div class="note">Resolved: matte olive trapezoidal battery housing; teardrop rear dial pocket + circular front counterbore; rear thumb scallop; 3 countersunk dark hood screws; black 2-screw clamp over curved Krink ears + pierced front strut; clear FPS window. 5,256 tris.</div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-title">Zone D · 5.45 Magazine (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/D_mag_ref.jpg" alt="Ref Magazine" /></div>
+          <div class="frame"><img src="./.audit/D_mag_pbr.jpg" alt="Refined Magazine" /></div>
+        </div>
+        <div class="note">Resolved: cuff block removed (mag enters flush with small front lug notch); continuous ~0.6 mm forward step band with 9 thin ticks; thin 2.4 mm floorplate lip. 1,580 tris.</div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-title">Zone E · B-11/B-12 Handguard &amp; Perst-4 (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/E_hg_perst_ref.jpg" alt="Ref Handguard" /></div>
+          <div class="frame"><img src="./.audit/E_hg_perst_pbr.jpg" alt="Refined Handguard" /></div>
+        </div>
+        <div class="note">Resolved: 7 tight upper and 6 lower louvers + 2 rear geometric cutouts; 8 drilled bottom-rail spine holes; stepped Перст-4 with lanyard loop, slotted screw boss, sunken EAC pocket, front cap swell and turret bail. 10,918 tris.</div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-title">Zone F · Gas Block &amp; Suppressor (Ref vs. Refined)</div>
+        <div class="pair">
+          <div class="frame"><img src="./.audit/F_front_supp_ref.jpg" alt="Ref Suppressor" /></div>
+          <div class="frame"><img src="./.audit/F_front_supp_pbr.jpg" alt="Refined Suppressor" /></div>
+        </div>
+        <div class="note">Resolved: flat suppressor front with tight 2.2 mm radius into a dark bore; sharp 90° rear face with thin 2.5 mm lip (no notched collar); pinned split-ear gas-block lug; rectangular recess framing the windage drum. 5,796 tris.</div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111);
+  }
+  .section { margin-bottom: 16px; }
+  .section:last-child { margin-bottom: 0; }
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, #666);
+    margin: 0 0 6px 0;
+  }
+  .hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius, 8px);
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius, 6px);
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+  }
+  .cap {
+    font-size: 11px;
+    color: var(--muted-foreground, #666);
+  }
+  @media (max-width: 520px) {
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="section">
+    <div class="label">Final Six-View Studio Sheet (Cycles 96 spp · 2524×1688)</div>
+    <img class="hero-img" src="full_sheet_6view.png" alt="Final 6-view render sheet" />
+  </div>
+  <div class="section">
+    <div class="label">Surface, Fascia &amp; Wheel Close-Ups</div>
+    <div class="grid-3">
+      <div class="card">
+        <img src="full_detail_front.png" alt="Front fascia and headlamp close-up" />
+        <span class="cap">Front fascia, LEDs, hood vent &amp; headlamp lid</span>
+      </div>
+      <div class="card">
+        <img src="full_detail_rear.png" alt="Rear quarter, grille and tail lamp close-up" />
+        <span class="cap">Rear haunch, stadium grille, slanted lamps &amp; diffuser</span>
+      </div>
+      <div class="card">
+        <img src="full_detail_wheel.png" alt="Wheel, tire and brake assembly close-up" />
+        <span class="cap">5 split-Y gunmetal wheel, brake rotor &amp; arch lip</span>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="label">Neutral Clay Surface Verification</div>
+    <img class="hero-img" src="full_clay_sheet_6view.png" alt="Neutral clay 6-view sheet" />
+  </div>
+</body>
+</html>

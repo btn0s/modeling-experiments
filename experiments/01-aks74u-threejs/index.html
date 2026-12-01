@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AKS-74U Tactical Build — Asset Inspection</title>
+    <style>
+      :root {
+        --bg: #15171a;
+        --panel: rgba(24, 27, 32, 0.88);
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #eceff4;
+        --muted: #9aa2b1;
+        --accent: #e2e8f0;
+        --active-bg: #f1f5f9;
+        --active-fg: #0f172a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", sans-serif;
+        font-size: 12px;
+        -webkit-font-smoothing: antialiased;
+      }
+      #viewport {
+        position: fixed;
+        inset: 0;
+      }
+      .hud {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+        inset: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .hud.hidden {
+        display: none !important;
+      }
+      .panel {
+        pointer-events: auto;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        width: 248px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+      }
+      .panel-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 2px 0;
+        letter-spacing: -0.01em;
+      }
+      .panel-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0 0 12px 0;
+      }
+      .section-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 12px 0 6px 0;
+      }
+      .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+      }
+      .btn-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      button {
+        appearance: none;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.11);
+      }
+      button.active {
+        background: var(--active-bg);
+        color: var(--active-fg);
+        border-color: var(--active-bg);
+        font-weight: 600;
+      }
+      button.export-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px 10px;
+        background: #f8fafc;
+        color: #0f172a;
+        border-color: #f8fafc;
+        font-weight: 600;
+      }
+      button.export-btn:hover {
+        background: #e2e8f0;
+      }
+      .comp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .comp-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 6px;
+        border-radius: 5px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .comp-row:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .comp-row.selected {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .comp-row label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        font-size: 11px;
+        flex: 1;
+      }
+      .comp-row input[type="checkbox"] {
+        margin: 0;
+        accent-color: #f8fafc;
+        cursor: pointer;
+      }
+      .stats-panel {
+        width: 224px;
+      }
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        font-size: 11px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+      .stat-val {
+        font-family: "SF Mono", Menlo, monospace;
+        font-weight: 500;
+      }
+      #ref-overlay {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        width: 240px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        background: #000;
+        z-index: 10;
+        display: none;
+      }
+      #ref-overlay.visible {
+        display: block;
+      }
+      #ref-overlay img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <div class="hud" id="hud">
+      <div class="panel">
+        <div class="panel-title">AKS-74U Tactical Carbine</div>
+        <div class="panel-sub" id="subtitle-status">Pass 5 · High Detail</div>
+
+        <div class="section-label">Camera Views</div>
+        <div class="btn-grid cols-3" id="camera-buttons">
+          <button data-view="reference">Reference</button>
+          <button data-view="right">Right</button>
+          <button data-view="left">Left</button>
+          <button data-view="top">Top</button>
+          <button data-view="fps">First-Person</button>
+          <button data-view="quarter" class="active">3/4 Orbit</button>
+        </div>
+
+        <div class="section-label">Shading & Lighting</div>
+        <div class="btn-grid">
+          <button id="btn-clay">Clay</button>
+          <button id="btn-wire">Wireframe</button>
+          <button id="btn-lighting">Studio Light</button>
+          <button id="btn-exploded">Exploded</button>
+        </div>
+
+        <div class="section-label">Detail Variant</div>
+        <div class="btn-grid cols-3" id="lod-buttons">
+          <button data-lod="high" class="active">High</button>
+          <button data-lod="lod1">LOD 1</button>
+          <button data-lod="collision">Collision</button>
+        </div>
+
+        <div class="section-label">Modeling Pass</div>
+        <div class="btn-grid cols-3" id="pass-buttons">
+          <button data-pass="1">Pass 1</button>
+          <button data-pass="2">Pass 2</button>
+          <button data-pass="3">Pass 3</button>
+          <button data-pass="4">Pass 4</button>
+          <button data-pass="5" class="active">Pass 5</button>
+          <button id="btn-ref-thumb">Ref Photo</button>
+        </div>
+
+        <div class="section-label">Components</div>
+        <div class="comp-list" id="comp-list"></div>
+
+        <button class="export-btn" id="btn-export-glb">Export Assembled .GLB</button>
+      </div>
+
+      <div class="panel stats-panel">
+        <div class="section-label" style="margin-top:0">Asset Telemetry</div>
+        <div class="stat-row"><span>Triangles</span><span class="stat-val" id="stat-tris">—</span></div>
+        <div class="stat-row"><span>Meshes</span><span class="stat-val" id="stat-meshes">—</span></div>
+        <div class="stat-row"><span>Materials</span><span class="stat-val" id="stat-mats">—</span></div>
+        <div class="stat-row"><span>Asset Draw Calls</span><span class="stat-val" id="stat-draws">—</span></div>
+        <div class="stat-row"><span>Total Render Calls</span><span class="stat-val" id="stat-total-draws">—</span></div>
+        <div class="stat-row"><span>Scale (+X fwd)</span><span class="stat-val">0.92 m</span></div>
+      </div>
+    </div>
+
+    <div id="ref-overlay">
+      <img src="./reference.jpg" alt="Reference" />
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

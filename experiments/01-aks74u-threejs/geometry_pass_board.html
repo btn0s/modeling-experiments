@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 4px 0 8px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        align-items: start;
+      }
+      @media (max-width: 680px) {
+        .grid-2, .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .frame {
+        width: 100%;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+        background: #14171c;
+      }
+      .frame.ar-ref {
+        aspect-ratio: 2000 / 1721;
+      }
+      .frame.ar-3d {
+        aspect-ratio: 7 / 5;
+      }
+      .frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .frame.ar-ref img,
+      .frame.ar-3d img {
+        height: 100%;
+        object-fit: contain;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground, #6b7280);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      figcaption strong {
+        color: var(--foreground, #111827);
+        font-weight: 600;
+      }
+      figcaption span.meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .section-heading {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 -10px 0;
+        color: var(--foreground, #111827);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="section-heading">1 · Global 1:1 Silhouette &amp; Datum Alignment (Locked Reference Camera · 2000×1721)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/audit_v2/overlay_edges.jpg" alt="Before v2 Edge Overlay" /></div>
+          <figcaption><span><strong>Before Geometry Pass</strong> · 50–90 px datum drift</span><span class="meta">v2 Overlay</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/audit_v3/overlay_edges_v3.jpg" alt="After v3 Edge Overlay" /></div>
+          <figcaption><span><strong>After Geometry Pass</strong> · all 26 landmarks &lt; 3.2 px</span><span class="meta">v3 Overlay</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">2 · Primary Photograph vs. Refined Neutral-Gray Clay &amp; PBR (Matched Reference Camera)</div>
+      <div class="grid-3">
+        <figure>
+          <div class="frame ar-ref"><img src="./reference.jpg" alt="Primary Photograph" /></div>
+          <figcaption><span><strong>Primary Photograph</strong></span><span class="meta">Visual Authority</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_gray/gray_reference.jpg" alt="Refined Neutral-Gray Clay" /></div>
+          <figcaption><span><strong>Refined Clay</strong> · pure 3D forms</span><span class="meta">42,728 tris</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-ref"><img src="./renders/after_final/after_reference.jpg" alt="Refined PBR Asset" /></div>
+          <figcaption><span><strong>Refined PBR</strong> · untouched textures</span><span class="meta">42,748 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">3 · 1:1 Macro Geometry Strips (Photo | Refined Clay | Refined PBR · Identical Pixel Rectangles)</div>
+      <div class="grid-2">
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z1_foregrip_trio.jpg" alt="Z1 Foregrip and B-12 Trio" /></div>
+          <figcaption><span><strong>Z1 · Foregrip &amp; Б-12</strong> · +15.5 mm stepped rail, 5.6 mm T-slot undercuts, stouter RK shaft</span><span class="meta">&lt; 2.6 px</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z2_perst_hg_trio.jpg" alt="Z2 Perst-4 and Front Sight Trio" /></div>
+          <figcaption><span><strong>Z2 · Перст-4 &amp; Front Sight</strong> · 56 mm plug/screw span, rounded sight arch, detent plunger</span><span class="meta">&lt; 0.5 px</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z3_optic_rp1_trio.jpg" alt="Z3 EOTech and Krink Mount Trio" /></div>
+          <figcaption><span><strong>Z3 · EOTech, Krink Ears &amp; РП-1</strong> · 15 mm D-shaped sight ears, raised turret rims, in-battery РП-1</span><span class="meta">&lt; 0.6 px</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z4_recv_grip_trio.jpg" alt="Z4 Receiver and Grip Trio" /></div>
+          <figcaption><span><strong>Z4 · Receiver, Cover &amp; Grip</strong> · shallow cover rib, 4.5 mm rivets, 8-wide 3D diamonds, chunky pommel</span><span class="meta">&lt; 1.8 px</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z5_stock_trio.jpg" alt="Z5 PT-3 Stock Trio" /></div>
+          <figcaption><span><strong>Z5 · ПТ-3 Stock</strong> · smooth concentric ЗЕНИТ boss, 3.3 mm rolled C-lip, solid-land 45° flutes</span><span class="meta">&lt; 1.0 px</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="./renders/audit_v3/z6_mag_trio.jpg" alt="Z6 Magazine Trio" /></div>
+          <figcaption><span><strong>Z6 · 5.45 Magazine</strong> · 9 × 1.45 mm proud trapezoidal witness ribs, molded dots, rear lug step</span><span class="meta">1,760 tris</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">4 · All-Around 3D Self-Audit (Right-Handed FPS `-Z` Wall · Sculpted Top Roof &amp; Deck · Unclipped Top Elevation)</div>
+      <div class="grid-3">
+        <figure>
+          <div class="frame ar-3d"><img src="./renders/audit_v3/z7_fps_left_v3.jpg" alt="FPS Smooth Cover and Warsaw Pact Side Rail" /></div>
+          <figcaption><span><strong>FPS `-Z` View</strong> · welded 55° cover, dovetail &amp; hinge</span><span class="meta">0.02° normal</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-3d"><img src="./renders/audit_v3/z8_top_v3.jpg" alt="Top View EOTech Roof and Perst-4 Deck" /></div>
+          <figcaption><span><strong>Top Detail</strong> · crowned EOTech roof &amp; Перст-4 fire pad/LED</span><span class="meta">3D Deck</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame ar-3d"><img src="./renders/after_final/final_top.jpg" alt="Unclipped Full Top Elevation" /></div>
+          <figcaption><span><strong>Top Elevation</strong> · full 0.972 m span unclipped</span><span class="meta">1400×1000</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

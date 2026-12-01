@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--foreground, #111827);
+        font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", sans-serif);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        padding: 4px 0;
+      }
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 340 / 310;
+        border-radius: var(--radius, 8px);
+        overflow: hidden;
+        border: 1px solid var(--border, rgba(128, 128, 128, 0.24));
+        background: #202328;
+      }
+      .frame img, .frame svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      figcaption {
+        font-size: 12px;
+        color: var(--muted-foreground, #6b7280);
+        line-height: 1.35;
+      }
+      figcaption strong {
+        display: block;
+        color: var(--foreground, #111827);
+        font-weight: 600;
+        margin-bottom: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <figure>
+        <div class="frame">
+          <img src="./renders/fg_ref_zoom.jpg" alt="Reference Foregrip 1:1 Crop" />
+        </div>
+        <figcaption>
+          <strong>1. Reference (1:1 Crop)</strong>
+          Straight vertical grip (~90° to bore) with a flat ~35° miter cut.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame">
+          <img src="./renders/fg_ref_zoom.jpg" alt="Reference Geometry Vectors" style="filter: brightness(0.76);" />
+          <svg viewBox="0 0 340 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rail mounting datum (~36.8 deg in crop) -->
+            <line x1="68" y1="134" x2="164" y2="62" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+            <!-- Straight rear wall (~89.5 deg to rail) -->
+            <line x1="91" y1="166" x2="155" y2="250" stroke="#4ade80" stroke-width="2.4" />
+            <!-- Straight front wall (~88.3 deg to rail) -->
+            <line x1="194" y1="140" x2="269" y2="246" stroke="#4ade80" stroke-width="2.4" />
+            <!-- Planar diagonal miter cut across bottom -->
+            <line x1="155" y1="250" x2="269" y2="246" stroke="#facc15" stroke-width="2.4" />
+            <!-- Front chamfered neck gusset -->
+            <polygon points="166,139 200,92 194,140" stroke="#fb923c" stroke-width="1.8" fill="rgba(251,146,60,0.18)" />
+            <!-- Lathe grooves Interrupted by flat milled side cheek -->
+            <line x1="115" y1="192" x2="136" y2="178" stroke="#e879f9" stroke-width="1.8" />
+            <line x1="151" y1="243" x2="174" y2="226" stroke="#e879f9" stroke-width="1.8" />
+            <line x1="208" y1="199" x2="232" y2="182" stroke="#e879f9" stroke-width="1.8" />
+          </svg>
+        </div>
+        <figcaption>
+          <strong>2. Measured Vectors</strong>
+          Green: straight 90° walls · Yellow: ~35° slash cut · Pink: lathe grooves.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame">
+          <img src="./renders/fg_before_zoom.jpg" alt="v1 Baseline Foregrip" />
+        </div>
+        <figcaption>
+          <strong>3. v1 Baseline</strong>
+          Extruded 2D polygon — had straighter rear wall, but curved front scoop &amp; slab sides.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame">
+          <img src="./renders/fg_gray_zoom.jpg" alt="v3 Final Clay Foregrip" />
+        </div>
+        <figcaption>
+          <strong>4. v3 Final · Gray</strong>
+          Straight ~89.7° shaft, flat 35° miter, ±13 mm milled cheeks, 2 interrupted grooves.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="frame">
+          <img src="./renders/fg_after_zoom.jpg" alt="v3 Final PBR Foregrip" />
+        </div>
+        <figcaption>
+          <strong>5. v3 Final · PBR</strong>
+          Sharp 2-bolt clamp, counterbored flush screws, planar front gusset (2,180 tris).
+        </figcaption>
+      </figure>
+    </div>
+  </body>
+</html>
